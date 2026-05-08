@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+.font-brand {
+  font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* iOS-like горизонтальні каруселі без видимого scrollbar */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes gbackdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gbackdrop-out { from { opacity: 1; } to { opacity: 0; } }
+
+@keyframes gmodal-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.94); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes gmodal-out {
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to   { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.94); }
+}
+
+/* трохи довше і плавніше */
+.gmodal-backdrop { animation: gbackdrop-in 220ms ease-out both; }
+.gmodal-backdrop.exit { animation: gbackdrop-out 200ms ease-in both; }
+
+.gmodal-panel {
+  animation: gmodal-in 320ms cubic-bezier(.22,.61,.36,1) both;
+  will-change: transform, opacity;
+}
+.gmodal-panel.exit {
+  animation: gmodal-out 220ms cubic-bezier(.4,0,.2,1) both;
+}
